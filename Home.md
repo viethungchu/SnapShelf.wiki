@@ -19,7 +19,7 @@ library.
 - **Scrolling capture built in.** Select a region, scroll the page, and SnapShelf
   stitches the frames into one tall image.
 - **Privacy first.** Everything runs locally. There is no telemetry, no account
-  and no network upload.
+  and no network upload; the optional GitHub update check can be turned off.
 - **Fast to reach.** Global shortcuts, a tray menu and a single-instance app keep
   capture one keypress away.
 
@@ -65,9 +65,11 @@ SnapShelf's editor works on non-destructive layers over the original image:
 - **Tray icon** with quick capture actions, **Open SnapShelf** and **Quit**.
 - **Close to tray** keeps SnapShelf running in the background; launching it
   again restores the hidden window.
-- **Launch at sign-in** on Linux (XDG autostart) and Windows.
+- **Start SnapShelf automatically** at login on Linux (XDG autostart) and
+  Windows (Startup Apps), including installed, AppImage and portable builds.
 - **Settings** for PNG/JPEG output, JPEG quality, clipboard copy, editor
-  behaviour, delayed timer, library folder and global shortcuts.
+  behaviour, delayed timer, library folder, global shortcuts and one-click
+  update checks/downloads.
 - **Recordable global shortcuts** with conflict detection and reset to defaults.
 
 ![SnapShelf settings](images/settings.png)
@@ -83,6 +85,14 @@ Grab the latest signed-agnostic installers from
 | Linux x64 | `SnapShelf-<version>-amd64.deb` | Debian / Ubuntu package |
 | Windows x64 | `SnapShelf-Setup-<version>.exe` | Per-user installer, optional install folder |
 | Windows x64 | `SnapShelf-<version>-portable.exe` | Single-file portable build |
+
+> **Windows SmartScreen warning:** SnapShelf's Windows builds are not
+> code-signed yet, so SmartScreen may show "Von Microsoft Defender SmartScreen
+> wurde der Start einer unbekannten App verhindert…". To install:
+>
+> 1. Download only from the official [GitHub Releases](https://github.com/viethungchu/SnapShelf/releases/latest) page.
+> 2. On the SmartScreen dialog, click **Weitere Informationen**.
+> 3. Click **Trotzdem ausführen**.
 
 New to SnapShelf? Start with [Getting Started](Getting-Started).
 

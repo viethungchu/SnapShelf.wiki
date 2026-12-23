@@ -9,13 +9,31 @@ or commercially, inspect the code and contribute on
 ## Does SnapShelf send my screenshots anywhere?
 
 No. Capture, editing, thumbnail generation and storage all happen locally in the
-app. SnapShelf has no accounts, telemetry or network uploads.
+app. SnapShelf has no accounts, telemetry or network uploads. The only network
+request is the optional update check against GitHub Releases, which sends no
+capture data and can be disabled in **Settings → Updates**.
 
 ## Why does Windows SmartScreen or my Linux desktop warn about the download?
 
-The builds are not code-signed yet. On Windows, click **More info → Run anyway**.
+The Windows builds are not code-signed yet, so Microsoft Defender SmartScreen
+shows a warning for an unknown publisher. The message
+"Von Microsoft Defender SmartScreen wurde der Start einer unbekannten App
+verhindert" is not a virus detection — it appears for any new unsigned app that
+does not yet have download reputation.
+
+To install safely:
+
+1. Download only from the official
+   [GitHub Releases](https://github.com/viethungchu/SnapShelf/releases/latest)
+   page.
+2. On the SmartScreen dialog, click **Weitere Informationen**.
+3. Click **Trotzdem ausführen**.
+
 On Linux, mark the AppImage executable (`chmod +x`) and allow it to run if your
-desktop asks. Code signing can be added later without changing how the app works.
+desktop asks.
+
+Code signing removes this warning for future releases once a trusted certificate
+or signing service is configured; see `docs/CODE_SIGNING.md` in the repository.
 
 ## Where are my screenshots saved?
 
@@ -30,6 +48,24 @@ Download the latest installer or AppImage from
 [Releases](https://github.com/viethungchu/SnapShelf/releases/latest) and install
 it over the old version (Linux `.deb`: `sudo apt install ./SnapShelf-<version>-amd64.deb`).
 Your library and settings in `Pictures/SnapShelf` and `state.json` are kept.
+
+SnapShelf checks GitHub Releases at startup by default and shows an update
+banner in the window when a newer version exists. You can also open
+**Settings → Updates → Check for updates**. Turn off **Check for updates
+automatically** for fully offline use.
+
+The update banner's button is platform-aware:
+
+- **Windows installed build:** **Update now** downloads the new Setup `.exe`,
+  quits SnapShelf and opens the installer. Click through the installer to
+  finish; your captures and settings are kept.
+- **Linux AppImage:** **Update now** downloads the new AppImage, replaces the
+  current file and restarts SnapShelf automatically.
+- **Linux `.deb`:** **Download update** saves the new `.deb` to Downloads and
+  opens the folder; open the file with your software installer.
+- **Windows portable `.exe`:** **Download update** saves the new portable exe to
+  Downloads and opens the folder. Quit SnapShelf, then replace the old exe.
+- Development or unsupported builds open the GitHub Releases page instead.
 
 ## Which image formats are supported?
 
